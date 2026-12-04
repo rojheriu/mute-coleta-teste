@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#174638">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-title" content="MUTE Coleta">\n<link rel="apple-touch-icon" href="icons/mute-icon-180.png">\n<link rel="icon" type="image/png" sizes="192x192" href="icons/mute-icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>MUTE | Ficha de Coleta</title>
+<style>
+:root{--g:#174638;--g2:#e8f1ed;--bg:#f4f7f5;--ink:#1d2924;--muted:#68766f;--line:#d9e3dd;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:var(--g);color:white;padding:16px 16px calc(16px + env(safe-area-inset-top));position:sticky;top:0;z-index:3}
+header h1{font-size:19px;margin:0}header p{font-size:12px;margin:3px 0 0;opacity:.85}
+main{max-width:760px;margin:auto;padding:12px 12px 42px}
+.notice{background:#fff8df;border:1px solid #f0dfaa;padding:11px 12px;border-radius:12px;font-size:12px;margin:4px 0 12px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:15px;padding:15px;margin:0 0 12px}
+h2{font-size:17px;margin:0 0 12px;color:var(--g)}h3{font-size:14px;margin:18px 0 8px;color:var(--g)}
+label{display:block;font-size:13px;font-weight:650;margin:0 0 5px}
+input,select,textarea{width:100%;border:1px solid #c8d5cd;border-radius:10px;background:white;padding:12px;font:inherit;font-size:16px;min-height:48px;color:var(--ink)}
+textarea{min-height:84px;resize:vertical}
+.field{margin:0 0 13px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.full{grid-column:1/-1}
+.code{background:#f0f4f1;color:var(--g);font-weight:700}
+.q{padding:12px 0;border-top:1px solid var(--line)}.q:first-child{border-top:0}
+.qtitle{font-size:14px;font-weight:650;margin:0 0 8px}
+.detail{margin-top:8px}.detail label{font-weight:500;color:var(--muted)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+button{border:0;border-radius:11px;min-height:48px;padding:11px 13px;font:600 15px inherit}
+.primary{background:var(--g);color:white}.secondary{background:var(--g2);color:var(--g)}.danger{background:#fbe9e7;color:#9a3026}
+small,.muted{color:var(--muted);font-size:12px}
+.record{border:1px solid var(--line);border-radius:11px;padding:11px;margin:8px 0;background:#fff}
+.record strong{display:block}.record button{margin:8px 6px 0 0;min-height:38px;font-size:13px}
+.hidden{display:none!important}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:14px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.actions{grid-template-columns:1fr}main{padding:10px 10px 34px}.card{padding:13px}}
+</style>
+</head>
+<body>
+<header><div style="display:flex;align-items:center;gap:12px"><img src="icons/mute-icon-192.png" alt="Marca da Operação MUTE" style="width:54px;height:54px;object-fit:cover;border-radius:50%;border:1px solid #7fcaff"><div><h1>MUTE | Ficha de Coleta</h1><p>14ª Fase • Formulário integrado • Uso prioritário em celular</p></div></div></header>
+<main>
+<div class="notice"><b>Protótipo para teste.</b> Os dados ficam neste navegador/dispositivo. Não inserir informações operacionais reais ou dados pessoais. A versão ainda não possui criptografia nem homologação institucional.</div>
+<form id="f">
+<section class="card">
+<h2>1. Identificação da coleta</h2>
+<div class="grid">
+<div class="field"><label for="code">Código da ficha</label><input id="code" class="code" readonly></div>
+<div class="field"><label for="date">Data da coleta *</label><input id="date" type="date" required></div>
+<div class="field full"><label for="unit">Unidade penal *</label><select id="unit" required><option value="">Selecione a unidade</option><option>PASC</option><option>PMEC</option><option>PRPF</option><option>PESM</option><option>PRP</option><option>PEPOA</option><option>CPC</option></select></div>
+<div class="field full"><label for="desc1">Descrição complementar 1 <small>(opcional — ex.: MV6)</small></label><input id="desc1" placeholder="Informação complementar"></div>
+<div class="field full"><label for="desc2">Descrição complementar 2 <small>(opcional)</small></label><input id="desc2" placeholder="Informação complementar"></div>
+<div class="field full"><label for="faction">Facção</label><input id="faction" placeholder="Preencha se pertinente"></div>
+</div>
+</section>
+<section class="card">
+<h2>2. Questionário integrado</h2>
+<p class="muted">Para cada pergunta fechada, selecione uma resposta. Use o campo de detalhamento somente quando necessário.</p>
+<div id="questions"></div>
+</section>
+<section class="card">
+<h2>3. Salvar e gerenciar</h2>
+<p class="muted">Salve uma ficha por unidade/coleta. O código é gerado automaticamente.</p>
+<div class="actions"><button class="primary" type="submit">Salvar ficha</button><button class="secondary" type="button" id="clear">Nova ficha</button></div>
+<div class="actions"><button class="secondary" type="button" id="json">Exportar backup JSON</button><button class="secondary" type="button" id="csv">Exportar CSV</button></div>
+<label for="import" style="margin-top:14px">Importar backup JSON</label><input id="import" type="file" accept=".json,application/json">
+<div class="actions"><button class="secondary" type="button" id="importBtn">Importar arquivo</button></div>
+</section>
+</form>
+<section class="card">
+<h2>Fichas salvas neste dispositivo</h2><div id="records"><p class="muted">Nenhuma ficha salva.</p></div>
+</section>
+<footer>Protótipo v0.2 • Armazenamento local • Exporte backup regularmente</footer>
+</main>
+<script>
+const questions=[
+{id:'q1',type:'closed',text:'A presença de aparelhos celulares na unidade constitui um problema recorrente?',opts:['Sim','Não','Não sabe']},
+{id:'q2',type:'closed',text:'Houve alteração percebida na frequência de apreensões nos últimos 12 meses?',opts:['Aumentou','Diminuiu','Permaneceu estável','Não sabe']},
+{id:'q3',type:'closed',text:'Existem informações institucionais para acompanhar a evolução das ocorrências?',opts:['Sim','Não','Parcialmente','Não sabe']},
+{id:'q4',type:'closed',text:'Existem protocolos formalizados de prevenção?',opts:['Sim','Não','Parcialmente','Não sabe']},
+{id:'q5',type:'closed',text:'Os procedimentos são conhecidos pelos servidores?',opts:['Sim','Não','Parcialmente','Não sabe']},
+{id:'q6',type:'closed',text:'Existem equipamentos institucionais de apoio à fiscalização?',opts:['Sim','Não','Não sabe']},
+{id:'q7',type:'closed',text:'Os recursos disponíveis são considerados suficientes?',opts:['Sim','Não','Parcialmente','Não sabe']},
+{id:'q8',type:'open',text:'Quais dificuldades institucionais afetam a execução dos procedimentos?'},
+{id:'q9',type:'open',text:'Quais aspectos gerais ajudam a compreender a situação da unidade?'},
+{id:'q10',type:'closed',text:'Há limitações estruturais que prejudicam os controles institucionais?',opts:['Sim','Não','Não sabe']},
+{id:'q11',type:'closed',text:'Há limitações relacionadas ao efetivo disponível?',opts:['Sim','Não','Não sabe']},
+{id:'q12',type:'closed',text:'Há dificuldades relacionadas aos recursos tecnológicos?',opts:['Sim','Não','Não sabe']},
+{id:'q13',type:'open',text:'Quais medidas poderiam aperfeiçoar a prevenção e a fiscalização?'}
+];
+const qroot=document.getElementById('questions');
+questions.forEach((q,i)=>{
+ const box=document.createElement('div');box.className='q';
+ const title=document.createElement('p');title.className='qtitle';title.textContent=(i+1)+'. '+q.text;box.append(title);
+ if(q.type==='closed'){
+  const s=document.createElement('select');s.id=q.id;s.innerHTML='<option value="">Selecione</option>'+q.opts.map(x=>`<option>${x}</option>`).join('');box.append(s);
+  const d=document.createElement('div');d.className='detail';
+  d.innerHTML=`<label for="${q.id}_detail">Detalhamento (opcional)</label><textarea id="${q.id}_detail" placeholder="Acrescente contexto, exemplo ou justificativa, se necessário"></textarea>`;box.append(d);
+ }else{
+  const t=document.createElement('textarea');t.id=q.id;t.placeholder='Registre a resposta';box.append(t);
+ }
+ qroot.append(box);
+});
+const $=id=>document.getElementById(id);
+const storageKey='mute_integrated_forms_v02';
+let editingId=null;
+function all(){try{return JSON.parse(localStorage.getItem(storageKey)||'[]')}catch(e){return []}}
+function saveAll(a){localStorage.setItem(storageKey,JSON.stringify(a));render()}
+function newCode(){return 'MUTE14-'+new Date().toISOString().slice(0,10).replaceAll('-','')+'-'+Math.random().toString(36).slice(2,6).toUpperCase()}
+function fresh(){editingId=null;$('f').reset();$('code').value=newCode();$('date').value=new Date().toISOString().slice(0,10)}
+function readForm(){
+ const data={id:editingId||newCode(),code:$('code').value,date:$('date').value,unit:$('unit').value,desc1:$('desc1').value,faction1:$('faction1').value,desc2:$('desc2').value,faction2:$('faction2').value,answers:{}};
+ questions.forEach(q=>{data.answers[q.id]={question:q.text,response:$(q.id).value,detail:q.type==='closed'?$(q.id+'_detail').value:''}});
+ return data;
+}
+function fill(d){
+ editingId=d.id;$('code').value=d.code;$('date').value=d.date;$('unit').value=d.unit;$('desc1').value=d.desc1||'';$('faction1').value=d.faction1||'';$('desc2').value=d.desc2||'';$('faction2').value=d.faction2||'';
+ questions.forEach(q=>{let a=d.answers?.[q.id]||{};$(q.id).value=a.response||'';if(q.type==='closed')$(q.id+'_detail').value=a.detail||''});
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+$('f').addEventListener('submit',e=>{e.preventDefault();if(!$('unit').value||!$('date').value)return;let d=readForm(),a=all(),idx=a.findIndex(x=>x.id===d.id);if(idx>=0)a[idx]=d;else a.unshift(d);saveAll(a);fresh();alert('Ficha salva neste dispositivo.');});
+$('clear').onclick=()=>{fresh()};
+function render(){let a=all();$('records').innerHTML=a.length?'': '<p class="muted">Nenhuma ficha salva.</p>';a.forEach(d=>{let el=document.createElement('div');el.className='record';let b=document.createElement('strong');b.textContent=`${d.unit} • ${d.date}`;let sm=document.createElement('small');sm.textContent=d.code;let edit=document.createElement('button');edit.className='secondary';edit.textContent='Abrir / editar';edit.onclick=()=>fill(d);let del=document.createElement('button');del.className='danger';del.textContent='Excluir';del.onclick=()=>{if(confirm('Excluir esta ficha?'))saveAll(all().filter(x=>x.id!==d.id))};el.append(b,sm,document.createElement('br'),edit,del);$('records').append(el)})}
+function download(name,content,type){let blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+$('json').onclick=()=>download('MUTE14_backup.json',JSON.stringify({app:'MUTE Coleta',version:'0.2',exportedAt:new Date().toISOString(),records:all()},null,2),'application/json');
+$('csv').onclick=()=>{let rows=[['codigo','data','unidade','descricao_complementar_1','faccao_descricao_1','descricao_complementar_2','faccao_descricao_2',...questions.flatMap(q=>[q.id+'_resposta',q.id+'_detalhamento'])]];all().forEach(d=>rows.push([d.code,d.date,d.unit,d.desc1,d.faction1,d.desc2,d.faction2,...questions.flatMap(q=>[d.answers?.[q.id]?.response||'',d.answers?.[q.id]?.detail||''])]));let csv=rows.map(r=>r.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(';')).join('\r\n');download('MUTE14_coleta.csv','\ufeff'+csv,'text/csv;charset=utf-8')};
+$('importBtn').onclick=async()=>{let file=$('import').files[0];if(!file){alert('Selecione um arquivo JSON.');return}try{let obj=JSON.parse(await file.text()),incoming=obj.records||[],a=all(),ids=new Set(a.map(x=>x.id));incoming.forEach(x=>{if(!ids.has(x.id))a.push(x)});saveAll(a);alert('Importação concluída. Registros com código já existente foram preservados.')}catch(e){alert('Não foi possível importar: arquivo inválido.')}};
+fresh();render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
