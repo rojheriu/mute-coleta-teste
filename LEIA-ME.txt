@@ -1,35 +1,22 @@
-MUTE | Ficha de Coleta — Protótipo v0.3
+MUTE | Ficha de Coleta — Protótipo v0.5
 
-Atualizações:
-- Marca da 14ª Operação MUTE incluída no cabeçalho.
-- Ícones PNG 180, 192 e 512 px preparados para ícone da tela inicial/PWA.
-- Cada descrição complementar possui seu próprio campo de facção.
-- Descrição complementar destinada a identificar ala, pavilhão, vivência ou subdivisão equivalente.
-- Exportação CSV atualizada para manter cada par descrição/facção em colunas separadas.
+ALTERAÇÕES
+- Campos renomeados para Local 1 e Local 2.
+- Cada Local tem, ao lado, seu próprio campo Facção em lista suspensa.
+- Opções: Os Manos; Bala na Cara; Os Taura; Antibala (FMS); Os Abetos.
+- Os campos podem permanecer vazios; o formulário não exibe indicação de opcionalidade.
+- Cores azul-marinho, azul e ciano harmonizadas com a marca.
+- Botão “Abrir fichas salvas” mostra/oculta a lista.
+- “Abrir / editar” carrega ficha existente; salvar atualiza a ficha original.
+- O identificador interno acompanha o código da ficha durante a edição.
 
-Publicação HTTPS (GitHub Pages — somente para teste com dados fictícios):
-1. Extraia o ZIP no computador.
-2. Acesse https://github.com e entre/crie uma conta.
-3. Crie um repositório novo (New repository), por exemplo mute-coleta-teste.
-4. Para GitHub Free, o repositório precisa ser público para usar GitHub Pages. Atenção: o site publicado é público na internet, mesmo que o repositório seja privado. Não publique informações operacionais, nomes, dados reais ou conteúdo sigiloso.
-5. No repositório, clique em Add file > Upload files.
-6. Envie os arquivos e pastas que estão dentro da pasta do ZIP extraído (index.html, manifest.webmanifest, sw.js e pasta icons). Não envie apenas o ZIP.
-7. Clique em Commit changes.
-8. Abra Settings > Pages.
-9. Em Build and deployment, escolha Deploy from a branch.
-10. Em Branch, selecione main e pasta /(root); clique Save.
-11. Aguarde a publicação. Em Settings > Pages, use Visit site. O endereço costuma ser https://SEU-USUARIO.github.io/mute-coleta-teste/.
-12. Abra esse endereço no Safari do iPhone. O cadeado/HTTPS deve estar presente.
-13. No Safari, Compartilhar > Adicionar à Tela de Início. Se aparecer, habilite Open as Web App e toque Adicionar.
-14. O ícone MUTE será usado como ícone do atalho/tela inicial. A imagem aparece também no cabeçalho do formulário.
+ATUALIZAR GITHUB PAGES
+Envie os arquivos desta versão para o mesmo repositório, substituindo os antigos, inclusive a pasta icons. Clique Commit changes. O endereço do site permanece o mesmo. No iPhone, abra o endereço no Safari e atualize; se persistir a versão antiga, remova o ícone antigo e adicione-o novamente após carregar o site atualizado.
 
-Teste no iPhone:
-- Abrir o ícone MUTE.
-- Criar ficha fictícia e testar os pares descrição/facção.
-- Salvar, fechar e reabrir.
-- Exportar JSON e CSV.
-- Carregar o site uma vez online; depois testar em Modo Avião.
-- Importar o backup JSON para testar recuperação.
+SEGURANÇA
+Protótipo de usabilidade, não homologado. Não inserir dados reais, sigilosos ou pessoais. Sem autenticação e criptografia em repouso. GitHub Pages publica conteúdo publicamente; para uso operacional, utilizar hospedagem institucional protegida e aprovada.
 
-Importante:
-O GitHub Pages é hospedagem pública de arquivos estáticos. É adequado apenas para protótipo sem dados reais. Para uso operacional, solicitar hospedagem HTTPS institucional, com controle de acesso e avaliação de segurança. A aplicação atual armazena registros localmente no navegador e ainda não implementa criptografia/autenticação.
+
+CORREÇÃO v0.5
+- Questionário integrado reativado. A versão anterior continha erro de sintaxe JavaScript na exportação CSV, que impedia a execução do script responsável por renderizar as perguntas.
+- Verificada a sintaxe JavaScript após a correção.

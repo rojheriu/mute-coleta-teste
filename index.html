@@ -3,33 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#174638">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-title" content="MUTE Coleta">\n<link rel="apple-touch-icon" href="icons/mute-icon-180.png">\n<link rel="icon" type="image/png" sizes="192x192" href="icons/mute-icon-192.png">
+<meta name="theme-color" content="#174638">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MUTE Coleta">
+<link rel="apple-touch-icon" href="icons/mute-icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/mute-icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <title>MUTE | Ficha de Coleta</title>
 <style>
-:root{--g:#174638;--g2:#e8f1ed;--bg:#f4f7f5;--ink:#1d2924;--muted:#68766f;--line:#d9e3dd;--white:#fff}
+:root{--g:#073b83;--g2:#e6f2ff;--bg:#f2f7fc;--ink:#10233f;--muted:#64748b;--line:#c9d9ec;--white:#fff;--blue:#087ee8;--cyan:#28c7ff}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-header{background:var(--g);color:white;padding:16px 16px calc(16px + env(safe-area-inset-top));position:sticky;top:0;z-index:3}
+header{background:linear-gradient(125deg,#031b42 0%,#064b9b 58%,#087ee8 100%);color:white;padding:16px 16px calc(16px + env(safe-area-inset-top));position:sticky;top:0;z-index:3}
 header h1{font-size:19px;margin:0}header p{font-size:12px;margin:3px 0 0;opacity:.85}
 main{max-width:760px;margin:auto;padding:12px 12px 42px}
 .notice{background:#fff8df;border:1px solid #f0dfaa;padding:11px 12px;border-radius:12px;font-size:12px;margin:4px 0 12px}
 .card{background:var(--white);border:1px solid var(--line);border-radius:15px;padding:15px;margin:0 0 12px}
-h2{font-size:17px;margin:0 0 12px;color:var(--g)}h3{font-size:14px;margin:18px 0 8px;color:var(--g)}
+h2{font-size:17px;margin:0 0 12px;color:#0755a5}h3{font-size:14px;margin:18px 0 8px;color:#0755a5}
 label{display:block;font-size:13px;font-weight:650;margin:0 0 5px}
 input,select,textarea{width:100%;border:1px solid #c8d5cd;border-radius:10px;background:white;padding:12px;font:inherit;font-size:16px;min-height:48px;color:var(--ink)}
 textarea{min-height:84px;resize:vertical}
-.field{margin:0 0 13px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.full{grid-column:1/-1}
-.code{background:#f0f4f1;color:var(--g);font-weight:700}
+.field{margin:0 0 13px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.full{grid-column:1/-1}.pair-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:8px;align-items:end}.pair-grid label{min-height:19px}
+.code{background:#eaf4ff;color:#0755a5;font-weight:700}
 .q{padding:12px 0;border-top:1px solid var(--line)}.q:first-child{border-top:0}
 .qtitle{font-size:14px;font-weight:650;margin:0 0 8px}
 .detail{margin-top:8px}.detail label{font-weight:500;color:var(--muted)}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
 button{border:0;border-radius:11px;min-height:48px;padding:11px 13px;font:600 15px inherit}
-.primary{background:var(--g);color:white}.secondary{background:var(--g2);color:var(--g)}.danger{background:#fbe9e7;color:#9a3026}
+.primary{background:linear-gradient(120deg,#0755a5,#087ee8);color:white}.secondary{background:#e6f2ff;color:#0755a5;border:1px solid #b9d9fa}.danger{background:#fbe9e7;color:#9a3026}
 small,.muted{color:var(--muted);font-size:12px}
 .record{border:1px solid var(--line);border-radius:11px;padding:11px;margin:8px 0;background:#fff}
 .record strong{display:block}.record button{margin:8px 6px 0 0;min-height:38px;font-size:13px}
-.hidden{display:none!important}
+.hidden{display:none!important}.saved-toggle{width:100%;margin:0 0 10px;background:#e6f2ff;color:#0755a5;border:1px solid #b9d9fa}
 footer{text-align:center;color:var(--muted);font-size:11px;padding:14px}
 @media(max-width:520px){.grid{grid-template-columns:1fr}.actions{grid-template-columns:1fr}main{padding:10px 10px 34px}.card{padding:13px}}
 </style>
@@ -45,9 +49,14 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:14px}
 <div class="field"><label for="code">Código da ficha</label><input id="code" class="code" readonly></div>
 <div class="field"><label for="date">Data da coleta *</label><input id="date" type="date" required></div>
 <div class="field full"><label for="unit">Unidade penal *</label><select id="unit" required><option value="">Selecione a unidade</option><option>PASC</option><option>PMEC</option><option>PRPF</option><option>PESM</option><option>PRP</option><option>PEPOA</option><option>CPC</option></select></div>
-<div class="field full"><label for="desc1">Descrição complementar 1 <small>(opcional — ex.: MV6)</small></label><input id="desc1" placeholder="Informação complementar"></div>
-<div class="field full"><label for="desc2">Descrição complementar 2 <small>(opcional)</small></label><input id="desc2" placeholder="Informação complementar"></div>
-<div class="field full"><label for="faction">Facção</label><input id="faction" placeholder="Preencha se pertinente"></div>
+<div class="field full"><div class="pair-grid">
+<div><label for="desc1">Local 1</label><input id="desc1" placeholder="Ala, pavilhão, vivência..."></div>
+<div><label for="faction1">Facção</label><select id="faction1"><option value="">Selecione</option><option>Os Manos</option><option>Bala na Cara</option><option>Os Taura</option><option>Antibala (FMS)</option><option>Os Abetos</option></select></div>
+</div></div>
+<div class="field full"><div class="pair-grid">
+<div><label for="desc2">Local 2</label><input id="desc2" placeholder="Ala, pavilhão, vivência..."></div>
+<div><label for="faction2">Facção</label><select id="faction2"><option value="">Selecione</option><option>Os Manos</option><option>Bala na Cara</option><option>Os Taura</option><option>Antibala (FMS)</option><option>Os Abetos</option></select></div>
+</div></div></div>
 </div>
 </section>
 <section class="card">
@@ -65,9 +74,9 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:14px}
 </section>
 </form>
 <section class="card">
-<h2>Fichas salvas neste dispositivo</h2><div id="records"><p class="muted">Nenhuma ficha salva.</p></div>
+<button class="saved-toggle" type="button" id="toggleSaved" aria-expanded="false">Abrir fichas salvas</button><div id="savedPanel" class="hidden"><h2>Fichas salvas neste dispositivo</h2><div id="records"><p class="muted">Nenhuma ficha salva.</p></div></div>
 </section>
-<footer>Protótipo v0.2 • Armazenamento local • Exporte backup regularmente</footer>
+<footer>Protótipo v0.5 • Armazenamento local • Exporte backup regularmente</footer>
 </main>
 <script>
 const questions=[
@@ -106,7 +115,7 @@ function saveAll(a){localStorage.setItem(storageKey,JSON.stringify(a));render()}
 function newCode(){return 'MUTE14-'+new Date().toISOString().slice(0,10).replaceAll('-','')+'-'+Math.random().toString(36).slice(2,6).toUpperCase()}
 function fresh(){editingId=null;$('f').reset();$('code').value=newCode();$('date').value=new Date().toISOString().slice(0,10)}
 function readForm(){
- const data={id:editingId||newCode(),code:$('code').value,date:$('date').value,unit:$('unit').value,desc1:$('desc1').value,faction1:$('faction1').value,desc2:$('desc2').value,faction2:$('faction2').value,answers:{}};
+ const data={id:editingId||$('code').value,code:$('code').value,date:$('date').value,unit:$('unit').value,desc1:$('desc1').value,faction1:$('faction1').value,desc2:$('desc2').value,faction2:$('faction2').value,answers:{}};
  questions.forEach(q=>{data.answers[q.id]={question:q.text,response:$(q.id).value,detail:q.type==='closed'?$(q.id+'_detail').value:''}});
  return data;
 }
@@ -115,12 +124,13 @@ function fill(d){
  questions.forEach(q=>{let a=d.answers?.[q.id]||{};$(q.id).value=a.response||'';if(q.type==='closed')$(q.id+'_detail').value=a.detail||''});
  window.scrollTo({top:0,behavior:'smooth'});
 }
-$('f').addEventListener('submit',e=>{e.preventDefault();if(!$('unit').value||!$('date').value)return;let d=readForm(),a=all(),idx=a.findIndex(x=>x.id===d.id);if(idx>=0)a[idx]=d;else a.unshift(d);saveAll(a);fresh();alert('Ficha salva neste dispositivo.');});
+$('f').addEventListener('submit',e=>{e.preventDefault();if(!$('unit').value||!$('date').value)return;let d=readForm(),a=all(),idx=a.findIndex(x=>x.id===d.id);if(idx>=0)a[idx]=d;else a.unshift(d);saveAll(a);fresh();alert(idx>=0?'Ficha atualizada.':'Ficha salva neste dispositivo.');});
 $('clear').onclick=()=>{fresh()};
+$('toggleSaved').onclick=()=>{let panel=$('savedPanel'),open=panel.classList.toggle('hidden')===false;$('toggleSaved').textContent=open?'Fechar fichas salvas':'Abrir fichas salvas';$('toggleSaved').setAttribute('aria-expanded',String(open));};
 function render(){let a=all();$('records').innerHTML=a.length?'': '<p class="muted">Nenhuma ficha salva.</p>';a.forEach(d=>{let el=document.createElement('div');el.className='record';let b=document.createElement('strong');b.textContent=`${d.unit} • ${d.date}`;let sm=document.createElement('small');sm.textContent=d.code;let edit=document.createElement('button');edit.className='secondary';edit.textContent='Abrir / editar';edit.onclick=()=>fill(d);let del=document.createElement('button');del.className='danger';del.textContent='Excluir';del.onclick=()=>{if(confirm('Excluir esta ficha?'))saveAll(all().filter(x=>x.id!==d.id))};el.append(b,sm,document.createElement('br'),edit,del);$('records').append(el)})}
 function download(name,content,type){let blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
-$('json').onclick=()=>download('MUTE14_backup.json',JSON.stringify({app:'MUTE Coleta',version:'0.2',exportedAt:new Date().toISOString(),records:all()},null,2),'application/json');
-$('csv').onclick=()=>{let rows=[['codigo','data','unidade','descricao_complementar_1','faccao_descricao_1','descricao_complementar_2','faccao_descricao_2',...questions.flatMap(q=>[q.id+'_resposta',q.id+'_detalhamento'])]];all().forEach(d=>rows.push([d.code,d.date,d.unit,d.desc1,d.faction1,d.desc2,d.faction2,...questions.flatMap(q=>[d.answers?.[q.id]?.response||'',d.answers?.[q.id]?.detail||''])]));let csv=rows.map(r=>r.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(';')).join('\r\n');download('MUTE14_coleta.csv','\ufeff'+csv,'text/csv;charset=utf-8')};
+$('json').onclick=()=>download('MUTE14_backup.json',JSON.stringify({app:'MUTE Coleta',version:'0.5',exportedAt:new Date().toISOString(),records:all()},null,2),'application/json');
+$('csv').onclick=()=>{let rows=[['codigo','data','unidade','descricao_complementar_1','faccao_descricao_1','descricao_complementar_2','faccao_descricao_2',...questions.flatMap(q=>[q.id+'_resposta',q.id+'_detalhamento'])]];all().forEach(d=>rows.push([d.code,d.date,d.unit,d.desc1,d.faction1,d.desc2,d.faction2,...questions.flatMap(q=>[d.answers?.[q.id]?.response||'',d.answers?.[q.id]?.detail||''])]));let csv=rows.map(r=>r.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(';')).join('\\r\\n');download('MUTE14_coleta.csv','\ufeff'+csv,'text/csv;charset=utf-8')};
 $('importBtn').onclick=async()=>{let file=$('import').files[0];if(!file){alert('Selecione um arquivo JSON.');return}try{let obj=JSON.parse(await file.text()),incoming=obj.records||[],a=all(),ids=new Set(a.map(x=>x.id));incoming.forEach(x=>{if(!ids.has(x.id))a.push(x)});saveAll(a);alert('Importação concluída. Registros com código já existente foram preservados.')}catch(e){alert('Não foi possível importar: arquivo inválido.')}};
 fresh();render();
 if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
