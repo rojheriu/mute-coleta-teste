@@ -39,16 +39,16 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:14px}
 </style>
 </head>
 <body>
-<header><div style="display:flex;align-items:center;gap:12px"><img src="icons/mute-icon-192.png" alt="Marca da Operação MUTE" style="width:54px;height:54px;object-fit:cover;border-radius:50%;border:1px solid #7fcaff"><div><h1>MUTE | Ficha de Coleta</h1><p>14ª Fase • Formulário integrado • Uso prioritário em celular</p></div></div></header>
+<header><div style="display:flex;align-items:center;gap:12px"><img src="icons/mute-icon-192.png" alt="Marca da Operação MUTE" style="width:54px;height:54px;object-fit:cover;border-radius:50%;border:1px solid #7fcaff"><div><h1>MUTE | Ficha de Coleta</h1><p>14ª Fase • Formulário integrado</p></div></div></header>
 <main>
-<div class="notice"><b>Protótipo para teste.</b> Os dados ficam neste navegador/dispositivo. Não inserir informações operacionais reais ou dados pessoais. A versão ainda não possui criptografia nem homologação institucional.</div>
+
 <form id="f">
 <section class="card">
 <h2>1. Identificação da coleta</h2>
 <div class="grid">
 <div class="field"><label for="code">Código da ficha</label><input id="code" class="code" readonly></div>
 <div class="field"><label for="date">Data da coleta *</label><input id="date" type="date" required></div>
-<div class="field full"><label for="unit">Unidade penal *</label><select id="unit" required><option value="">Selecione a unidade</option><option>PASC</option><option>PMEC</option><option>PRPF</option><option>PESM</option><option>PRP</option><option>PEPOA</option><option>CPC</option></select></div>
+<div class="field full"><label for="unit">Unidade penal *</label><select id="unit" required><option value="">Selecione a unidade</option><option>PASC</option><option>PMEC</option><option>PMEM</option><option>PRPF</option><option>PESM</option><option>PRP</option><option>PEPOA</option></select></div>
 <div class="field full"><div class="pair-grid">
 <div><label for="desc1">Local 1</label><input id="desc1" placeholder="Ala, pavilhão, vivência..."></div>
 <div><label for="faction1">Facção</label><select id="faction1"><option value="">Selecione</option><option>Os Manos</option><option>Bala na Cara</option><option>Os Taura</option><option>Antibala (FMS)</option><option>Os Abetos</option></select></div>
@@ -76,23 +76,31 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:14px}
 <section class="card">
 <button class="saved-toggle" type="button" id="toggleSaved" aria-expanded="false">Abrir fichas salvas</button><div id="savedPanel" class="hidden"><h2>Fichas salvas neste dispositivo</h2><div id="records"><p class="muted">Nenhuma ficha salva.</p></div></div>
 </section>
-<footer>Protótipo v0.5 • Armazenamento local • Exporte backup regularmente</footer>
+<footer>MUTE • Coleta de Campo • Armazenamento criptografado</footer>
 </main>
+<div id="vault" style="position:fixed;inset:0;background:#061a35;z-index:20;display:flex;align-items:center;justify-content:center;padding:20px">
+<form id="vaultForm" style="width:min(440px,100%);background:white;border-radius:18px;padding:22px;color:#10233f">
+<h2 id="vaultTitle">Proteção da coleta</h2><p id="vaultText" style="font-size:14px;color:#52647a">Crie uma senha para criptografar os registros deste dispositivo.</p>
+<label for="vaultPass">Senha de acesso</label><input id="vaultPass" type="password" autocomplete="current-password" required minlength="10" style="width:100%;margin-bottom:12px">
+<div id="confirmWrap"><label for="vaultConfirm">Confirme a senha</label><input id="vaultConfirm" type="password" autocomplete="new-password" style="width:100%;margin-bottom:12px"></div>
+<p id="vaultError" style="color:#a32626;font-size:13px"></p><button class="primary" id="vaultSubmit" type="submit" style="width:100%">Criar proteção</button>
+</form></div>
 <script>
 const questions=[
-{id:'q1',type:'closed',text:'A presença de aparelhos celulares na unidade constitui um problema recorrente?',opts:['Sim','Não','Não sabe']},
-{id:'q2',type:'closed',text:'Houve alteração percebida na frequência de apreensões nos últimos 12 meses?',opts:['Aumentou','Diminuiu','Permaneceu estável','Não sabe']},
-{id:'q3',type:'closed',text:'Existem informações institucionais para acompanhar a evolução das ocorrências?',opts:['Sim','Não','Parcialmente','Não sabe']},
-{id:'q4',type:'closed',text:'Existem protocolos formalizados de prevenção?',opts:['Sim','Não','Parcialmente','Não sabe']},
-{id:'q5',type:'closed',text:'Os procedimentos são conhecidos pelos servidores?',opts:['Sim','Não','Parcialmente','Não sabe']},
-{id:'q6',type:'closed',text:'Existem equipamentos institucionais de apoio à fiscalização?',opts:['Sim','Não','Não sabe']},
-{id:'q7',type:'closed',text:'Os recursos disponíveis são considerados suficientes?',opts:['Sim','Não','Parcialmente','Não sabe']},
-{id:'q8',type:'open',text:'Quais dificuldades institucionais afetam a execução dos procedimentos?'},
-{id:'q9',type:'open',text:'Quais aspectos gerais ajudam a compreender a situação da unidade?'},
-{id:'q10',type:'closed',text:'Há limitações estruturais que prejudicam os controles institucionais?',opts:['Sim','Não','Não sabe']},
-{id:'q11',type:'closed',text:'Há limitações relacionadas ao efetivo disponível?',opts:['Sim','Não','Não sabe']},
-{id:'q12',type:'closed',text:'Há dificuldades relacionadas aos recursos tecnológicos?',opts:['Sim','Não','Não sabe']},
-{id:'q13',type:'open',text:'Quais medidas poderiam aperfeiçoar a prevenção e a fiscalização?'}
+ {id:'q1',type:'closed',text:'A presença de aparelhos celulares na unidade constitui um problema recorrente?',opts:['Sim','Não','Não sabe']},
+ {id:'q2',type:'closed',text:'Houve alteração percebida na frequência de apreensões nos últimos 12 meses?',opts:['Aumentou','Diminuiu','Permaneceu estável','Não sabe']},
+ {id:'q3',type:'closed',text:'Existem informações institucionais para acompanhar a evolução das ocorrências?',opts:['Sim','Não','Parcialmente','Não sabe']},
+ {id:'q4',type:'closed',text:'Existem protocolos formalizados de prevenção?',opts:['Sim','Não','Parcialmente','Não sabe']},
+ {id:'q5',type:'closed',text:'Os procedimentos são conhecidos pelos servidores?',opts:['Sim','Não','Parcialmente','Não sabe']},
+ {id:'q6',type:'closed',text:'Existem equipamentos tecnológicos de apoio à fiscalização?',opts:['Sim','Não','Não sabe']},
+ {id:'q12',type:'closed',text:'Há dificuldades relacionadas aos recursos tecnológicos?',opts:['Sim','Não','Não sabe']},
+ {id:'q7',type:'closed',text:'Os recursos disponíveis são considerados suficientes?',opts:['Sim','Não','Parcialmente','Não sabe']},
+ {id:'q8',type:'open',text:'Quais dificuldades institucionais afetam a execução dos procedimentos?'},
+ {id:'q10',type:'closed',text:'Há limitações estruturais que prejudicam os controles institucionais?',opts:['Sim','Não','Não sabe']},
+ {id:'q11',type:'closed',text:'Há limitações relacionadas ao efetivo disponível?',opts:['Sim','Não','Não sabe']},
+ {id:'q9',type:'open',text:'Quais aspectos gerais ajudam a compreender a situação da unidade?'},
+ {id:'q13',type:'open',text:'Quais medidas poderiam aperfeiçoar a prevenção e a fiscalização?'},
+ {id:'q14',type:'open',text:'Quais modalidades de ingresso de aparelhos celulares foram identificadas na unidade?'}
 ];
 const qroot=document.getElementById('questions');
 questions.forEach((q,i)=>{
@@ -108,31 +116,84 @@ questions.forEach((q,i)=>{
  qroot.append(box);
 });
 const $=id=>document.getElementById(id);
-const storageKey='mute_integrated_forms_v02';
-let editingId=null;
-function all(){try{return JSON.parse(localStorage.getItem(storageKey)||'[]')}catch(e){return []}}
-function saveAll(a){localStorage.setItem(storageKey,JSON.stringify(a));render()}
+const storageKey='mute_integrated_forms_v03',legacyStorageKey='mute_integrated_forms_v02';
+let editingId=null,dirty=false,recordsCache=[],sessionPassword='',secureEnvelope=null;
+function all(){return recordsCache}
+function b64(bytes){return btoa(String.fromCharCode(...new Uint8Array(bytes)))}
+function unb64(value){return Uint8Array.from(atob(value),c=>c.charCodeAt(0))}
+async function deriveKey(password,salt){
+ const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveKey']);
+ return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:310000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+}
+async function encryptRecords(records,password){
+ const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),key=await deriveKey(password,salt);
+ const encrypted=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify(records)));
+ return {app:'MUTE Coleta',version:'0.6',crypto:'AES-GCM-256',kdf:'PBKDF2-SHA-256',iterations:310000,salt:b64(salt),iv:b64(iv),data:b64(encrypted)};
+}
+async function decryptEnvelope(envelope,password){
+ if(envelope.crypto!=='AES-GCM-256'||!envelope.salt||!envelope.iv||!envelope.data)throw new Error('Backup inválido');
+ const key=await deriveKey(password,unb64(envelope.salt));
+ const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(envelope.iv)},key,unb64(envelope.data));
+ return JSON.parse(new TextDecoder().decode(plain));
+}
+async function saveAll(a){
+ recordsCache=a;secureEnvelope=await encryptRecords(a,sessionPassword);
+ localStorage.setItem(storageKey,JSON.stringify(secureEnvelope));render();
+}
 function newCode(){return 'MUTE14-'+new Date().toISOString().slice(0,10).replaceAll('-','')+'-'+Math.random().toString(36).slice(2,6).toUpperCase()}
-function fresh(){editingId=null;$('f').reset();$('code').value=newCode();$('date').value=new Date().toISOString().slice(0,10)}
+function fresh(){editingId=null;dirty=false;$('f').reset();$('code').value=newCode();$('date').value=new Date().toISOString().slice(0,10);window.scrollTo({top:0,behavior:'smooth'})}
+function setDirty(){dirty=true}
+$('f').addEventListener('input',setDirty);$('f').addEventListener('change',setDirty);
 function readForm(){
  const data={id:editingId||$('code').value,code:$('code').value,date:$('date').value,unit:$('unit').value,desc1:$('desc1').value,faction1:$('faction1').value,desc2:$('desc2').value,faction2:$('faction2').value,answers:{}};
  questions.forEach(q=>{data.answers[q.id]={question:q.text,response:$(q.id).value,detail:q.type==='closed'?$(q.id+'_detail').value:''}});
  return data;
 }
 function fill(d){
- editingId=d.id;$('code').value=d.code;$('date').value=d.date;$('unit').value=d.unit;$('desc1').value=d.desc1||'';$('faction1').value=d.faction1||'';$('desc2').value=d.desc2||'';$('faction2').value=d.faction2||'';
+ editingId=d.id;dirty=false;$('code').value=d.code;$('date').value=d.date;$('unit').value=d.unit;$('desc1').value=d.desc1||'';$('faction1').value=d.faction1||'';$('desc2').value=d.desc2||'';$('faction2').value=d.faction2||'';
  questions.forEach(q=>{let a=d.answers?.[q.id]||{};$(q.id).value=a.response||'';if(q.type==='closed')$(q.id+'_detail').value=a.detail||''});
  window.scrollTo({top:0,behavior:'smooth'});
 }
-$('f').addEventListener('submit',e=>{e.preventDefault();if(!$('unit').value||!$('date').value)return;let d=readForm(),a=all(),idx=a.findIndex(x=>x.id===d.id);if(idx>=0)a[idx]=d;else a.unshift(d);saveAll(a);fresh();alert(idx>=0?'Ficha atualizada.':'Ficha salva neste dispositivo.');});
-$('clear').onclick=()=>{fresh()};
+$('f').addEventListener('submit',async e=>{e.preventDefault();if(!$('unit').value||!$('date').value)return;let d=readForm(),a=all(),idx=a.findIndex(x=>x.id===d.id);if(idx>=0)a[idx]=d;else a.unshift(d);await saveAll(a);fresh();alert(idx>=0?'Ficha atualizada.':'Ficha salva neste dispositivo.');});
+$('clear').onclick=()=>{if(dirty&&!confirm('A ficha atual contém alterações ainda não salvas. Deseja descartá-las e iniciar uma nova ficha?'))return;fresh()};
 $('toggleSaved').onclick=()=>{let panel=$('savedPanel'),open=panel.classList.toggle('hidden')===false;$('toggleSaved').textContent=open?'Fechar fichas salvas':'Abrir fichas salvas';$('toggleSaved').setAttribute('aria-expanded',String(open));};
-function render(){let a=all();$('records').innerHTML=a.length?'': '<p class="muted">Nenhuma ficha salva.</p>';a.forEach(d=>{let el=document.createElement('div');el.className='record';let b=document.createElement('strong');b.textContent=`${d.unit} • ${d.date}`;let sm=document.createElement('small');sm.textContent=d.code;let edit=document.createElement('button');edit.className='secondary';edit.textContent='Abrir / editar';edit.onclick=()=>fill(d);let del=document.createElement('button');del.className='danger';del.textContent='Excluir';del.onclick=()=>{if(confirm('Excluir esta ficha?'))saveAll(all().filter(x=>x.id!==d.id))};el.append(b,sm,document.createElement('br'),edit,del);$('records').append(el)})}
+function render(){let a=all();$('records').innerHTML=a.length?'': '<p class="muted">Nenhuma ficha salva.</p>';a.forEach(d=>{let el=document.createElement('div');el.className='record';let b=document.createElement('strong');b.textContent=`${d.unit} • ${d.date}`;let sm=document.createElement('small');sm.textContent=d.code;let edit=document.createElement('button');edit.className='secondary';edit.textContent='Abrir / editar';edit.onclick=()=>fill(d);let del=document.createElement('button');del.className='danger';del.textContent='Excluir';del.onclick=async()=>{if(confirm('Excluir esta ficha?'))await saveAll(all().filter(x=>x.id!==d.id))};el.append(b,sm,document.createElement('br'),edit,del);$('records').append(el)})}
 function download(name,content,type){let blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
-$('json').onclick=()=>download('MUTE14_backup.json',JSON.stringify({app:'MUTE Coleta',version:'0.5',exportedAt:new Date().toISOString(),records:all()},null,2),'application/json');
-$('csv').onclick=()=>{let rows=[['codigo','data','unidade','descricao_complementar_1','faccao_descricao_1','descricao_complementar_2','faccao_descricao_2',...questions.flatMap(q=>[q.id+'_resposta',q.id+'_detalhamento'])]];all().forEach(d=>rows.push([d.code,d.date,d.unit,d.desc1,d.faction1,d.desc2,d.faction2,...questions.flatMap(q=>[d.answers?.[q.id]?.response||'',d.answers?.[q.id]?.detail||''])]));let csv=rows.map(r=>r.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(';')).join('\\r\\n');download('MUTE14_coleta.csv','\ufeff'+csv,'text/csv;charset=utf-8')};
-$('importBtn').onclick=async()=>{let file=$('import').files[0];if(!file){alert('Selecione um arquivo JSON.');return}try{let obj=JSON.parse(await file.text()),incoming=obj.records||[],a=all(),ids=new Set(a.map(x=>x.id));incoming.forEach(x=>{if(!ids.has(x.id))a.push(x)});saveAll(a);alert('Importação concluída. Registros com código já existente foram preservados.')}catch(e){alert('Não foi possível importar: arquivo inválido.')}};
-fresh();render();
+$('json').onclick=()=>{if(secureEnvelope)download('MUTE14_backup_criptografado.json',JSON.stringify(secureEnvelope,null,2),'application/json')};
+$('csv').onclick=()=>{
+ if(!confirm('O CSV será exportado sem criptografia para permitir análise em planilhas. Armazene-o em local protegido. Deseja continuar?'))return;
+ const headers=['codigo_ficha','data_coleta','unidade_penal','local_1','faccao_local_1','local_2','faccao_local_2'];
+ questions.forEach((q,i)=>{headers.push('Q'+(i+1)+'_'+q.id+'_resposta');if(q.type==='closed')headers.push('Q'+(i+1)+'_'+q.id+'_detalhamento')});
+ const rows=[headers];
+ all().forEach(d=>{const row=[d.code||'',d.date||'',d.unit||'',d.desc1||'',d.faction1||'',d.desc2||'',d.faction2||''];questions.forEach(q=>{const a=d.answers?.[q.id]||{};row.push(a.response||'');if(q.type==='closed')row.push(a.detail||'')});rows.push(row)});
+ const quote=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+ const csv=rows.map(r=>r.map(quote).join(';')).join('\r\n');
+ download('MUTE14_coleta.csv','\ufeff'+csv,'text/csv;charset=utf-8');
+};
+$('importBtn').onclick=async()=>{
+ const file=$('import').files[0];if(!file){alert('Selecione um backup JSON criptografado.');return}
+ try{const envelope=JSON.parse(await file.text()),incoming=await decryptEnvelope(envelope,sessionPassword);if(!Array.isArray(incoming))throw new Error('Inválido');const a=all(),ids=new Set(a.map(x=>x.id));incoming.forEach(x=>{if(!ids.has(x.id))a.push(x)});await saveAll(a);alert('Importação concluída. Registros com código já existente foram preservados.')}
+ catch(e){alert('Não foi possível importar. Verifique o arquivo e a senha utilizada para gerar o backup.')}
+};
+async function initializeVault(){
+ const stored=localStorage.getItem(storageKey),legacy=localStorage.getItem(legacyStorageKey),first=!stored;
+ if(!crypto?.subtle){$('vaultText').textContent='Web Crypto indisponível. Abra o aplicativo por endereço HTTPS.';$('vaultPass').disabled=true;$('vaultSubmit').disabled=true;return}
+ $('vaultTitle').textContent=first?'Criar proteção da coleta':'Desbloquear coleta';
+ $('vaultText').textContent=first?'Crie uma senha com pelo menos 10 caracteres. Ela será necessária para acessar os dados. Se esquecê-la, não será possível recuperar os registros.':'Informe a senha para acessar os registros criptografados.';
+ $('vaultSubmit').textContent=first?'Criar proteção':'Desbloquear';$('confirmWrap').style.display=first?'block':'none';
+ $('vaultForm').addEventListener('submit',async e=>{
+  e.preventDefault();$('vaultError').textContent='';const pass=$('vaultPass').value;
+  if(first&&pass.length<10){$('vaultError').textContent='Use pelo menos 10 caracteres.';return}
+  if(first&&pass!==$('vaultConfirm').value){$('vaultError').textContent='As senhas não coincidem.';return}
+  try{
+   sessionPassword=pass;
+   if(stored){secureEnvelope=JSON.parse(stored);recordsCache=await decryptEnvelope(secureEnvelope,pass)}
+   else{recordsCache=legacy?JSON.parse(legacy):[];secureEnvelope=await encryptRecords(recordsCache,pass);localStorage.setItem(storageKey,JSON.stringify(secureEnvelope));if(legacy)localStorage.removeItem(legacyStorageKey)}
+   $('vault').style.display='none';fresh();render();
+  }catch(err){sessionPassword='';$('vaultError').textContent=first?'Não foi possível criar a proteção.':'Senha incorreta ou dados criptografados inválidos.'}
+ });
+}
+initializeVault();
 if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script>
 </body></html>

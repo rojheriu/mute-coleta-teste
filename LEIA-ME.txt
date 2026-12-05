@@ -1,22 +1,25 @@
-MUTE | Ficha de Coleta — Protótipo v0.5
+MUTE | Ficha de Coleta — Versão 0.6
 
 ALTERAÇÕES
-- Campos renomeados para Local 1 e Local 2.
-- Cada Local tem, ao lado, seu próprio campo Facção em lista suspensa.
-- Opções: Os Manos; Bala na Cara; Os Taura; Antibala (FMS); Os Abetos.
-- Os campos podem permanecer vazios; o formulário não exibe indicação de opcionalidade.
-- Cores azul-marinho, azul e ciano harmonizadas com a marca.
-- Botão “Abrir fichas salvas” mostra/oculta a lista.
-- “Abrir / editar” carrega ficha existente; salvar atualiza a ficha original.
-- O identificador interno acompanha o código da ficha durante a edição.
+- Pergunta 6: “Existem equipamentos tecnológicos de apoio à fiscalização?”
+- Ordem visual: antiga Q12 logo após Q6; antigas Q10 e Q11 antes da antiga Q9. Numeração sequencial conforme a nova ordem.
+- Novo campo: “Quais modalidades de ingresso de aparelhos celulares foram identificadas na unidade?”
+- Unidades: PASC, PMEC, PMEM, PRPF, PESM, PRP e PEPOA. CPC removida.
+- Removida a expressão “Uso prioritário em celular”.
+- “Nova ficha” confirma alterações não salvas e rola a tela ao topo.
+- CSV reconstruído com colunas alinhadas, delimitador ponto e vírgula e quebras CRLF.
 
-ATUALIZAR GITHUB PAGES
-Envie os arquivos desta versão para o mesmo repositório, substituindo os antigos, inclusive a pasta icons. Clique Commit changes. O endereço do site permanece o mesmo. No iPhone, abra o endereço no Safari e atualize; se persistir a versão antiga, remova o ícone antigo e adicione-o novamente após carregar o site atualizado.
+CRIPTOGRAFIA
+- Armazenamento local protegido por AES-GCM-256.
+- Derivação da chave por PBKDF2-SHA-256 com 310.000 iterações.
+- Senha solicitada ao abrir; não é armazenada. Mínimo de 10 caracteres.
+- Registros legados são migrados para o cofre criptografado após criação da senha.
+- Backup JSON exportado é criptografado; para importar, use a mesma senha.
+- CSV é texto legível para planilha; há confirmação antes da exportação.
+- Se a senha for perdida, os dados criptografados não poderão ser recuperados.
 
-SEGURANÇA
-Protótipo de usabilidade, não homologado. Não inserir dados reais, sigilosos ou pessoais. Sem autenticação e criptografia em repouso. GitHub Pages publica conteúdo publicamente; para uso operacional, utilizar hospedagem institucional protegida e aprovada.
+ATUALIZAÇÃO
+Substitua os arquivos do repositório pelos desta versão, inclusive a pasta icons, e faça Commit changes. No iPhone, feche e reabra o app para atualizar o cache.
 
-
-CORREÇÃO v0.5
-- Questionário integrado reativado. A versão anterior continha erro de sintaxe JavaScript na exportação CSV, que impedia a execução do script responsável por renderizar as perguntas.
-- Verificada a sintaxe JavaScript após a correção.
+APROVAÇÃO INSTITUCIONAL
+A aplicação não pode conceder aprovação institucional. A remoção do aviso na interface não equivale a homologação. Antes de inserir dados operacionais, a instituição deve avaliar e aprovar formalmente hospedagem, dispositivos, controle de acesso, gestão de senhas, backups, exportações, retenção e resposta a incidentes. A criptografia local não substitui essa avaliação.
